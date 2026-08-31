@@ -9,6 +9,7 @@ use App\Http\Controllers\SessionsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail;
 
 /*
 |--------------------------------------------------------------------------
@@ -86,3 +87,14 @@ Route::group(['middleware' => 'guest'], function () {
 Route::get('/login', function () {
     return view('session/login-session');
 })->name('login');
+
+Route::get('/send', function () {
+
+    Mail::raw('This is a plain text test email from Laravel.', function ($message) {
+        $message->to('rafsanhasin@gmail.com')
+            ->from('info@test-z0vklo63wmxl7qrx.mlsender.net')
+            ->subject('Raw Test Email');
+    });
+
+    return 'Plain text test email sent successfully!';
+});
