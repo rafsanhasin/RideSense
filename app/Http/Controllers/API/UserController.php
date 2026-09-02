@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -44,6 +45,53 @@ class UserController
         return response()->json([
             'success' => true,
             'message'    => "OTP Generated"
+        ], 200);
+    }
+
+    public function signup(Request $request): JsonResponse {
+        $request->validate([
+            'full_name' => 'required|string|max:255',
+            'email'  => 'required|email',
+            'otp'  => 'required|digits:5',
+            'password' => 'required|min:6'
+        ]);
+
+        $fullName = $request->get('full_name');
+        $email = $request->get('email');
+        $otp = $request->get('otp');
+        $password = $request->get('password');
+
+        $otpCache = Cache::get($email);
+
+        if(blank($otpCache)) {
+            return response()->json([
+                'success' => false,
+                'message'    => "Invalid OTP"
+            ], 400);
+        } elseif ($otpCache != $otp) {
+            return response()->json([
+                'success' => false,
+                'message'    => "Invalid OTP"
+            ], 400);
+        }
+
+        try {
+            User::create([
+                'email' => $email,
+                'password' => bcrypt($password),
+                'name' => $fullName
+            ]);
+        } catch (\Exception $exception) {
+            Log::info("User signup Failed:: ". $exception->getMessage());
+            return response()->json([
+                'success' => false,
+                'message'    => "Internal Server Error"
+            ], 500);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message'    => "Signup Successful"
         ], 200);
     }
 }

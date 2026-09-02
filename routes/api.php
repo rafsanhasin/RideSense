@@ -27,6 +27,7 @@ Route::middleware('auth:api')->group(function () {
 });
 
 Route::post('/signup-otp', [UserController::class, 'getOTP']);
+Route::post('/signup', [UserController::class, 'signup']);
 
 Route::get('/get-cache', function (Request $request){
     dd(\Illuminate\Support\Facades\Cache::get($request->get('email')));
