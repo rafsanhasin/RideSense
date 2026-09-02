@@ -14,7 +14,7 @@ class UserController
     public function getOTP(Request $request): JsonResponse {
         $request->validate([
             'full_name' => 'required|string|max:255',
-            'email'  => 'required|email',
+            'email'  => 'required|email|unique:users,email',
         ]);
 
         $randomInteger = random_int(11111, 99999);
@@ -51,7 +51,7 @@ class UserController
     public function signup(Request $request): JsonResponse {
         $request->validate([
             'full_name' => 'required|string|max:255',
-            'email'  => 'required|email',
+            'email'  => 'required|email|unique:users,email',
             'otp'  => 'required|digits:5',
             'password' => 'required|min:6'
         ]);
