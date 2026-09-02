@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\API\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,4 +24,10 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
+});
+
+Route::post('/signup-otp', [UserController::class, 'getOTP']);
+
+Route::get('/get-cache', function (Request $request){
+    dd(\Illuminate\Support\Facades\Cache::get($request->get('email')));
 });
