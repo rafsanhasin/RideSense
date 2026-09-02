@@ -15,16 +15,9 @@ use App\Http\Controllers\API\UserController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
-
-// Protected routes
-Route::middleware('auth:api')->group(function () {
-    Route::get('/user', function (Request $request) {
-        return $request->user();
-    });
-});
+//Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//    return $request->user();
+//});
 
 Route::post('/signup-otp', [UserController::class, 'getOTP']);
 Route::post('/signup', [UserController::class, 'signup']);
@@ -32,3 +25,12 @@ Route::post('/signup', [UserController::class, 'signup']);
 Route::get('/get-cache', function (Request $request){
     dd(\Illuminate\Support\Facades\Cache::get($request->get('email')));
 });
+
+// Protected routes
+Route::middleware('auth:api')->group(function () {
+    Route::get('/user', [UserController::class, 'getProfile']);
+    Route::patch('/user', [UserController::class, 'updateProfile']);
+
+});
+
+
