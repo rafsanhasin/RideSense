@@ -168,7 +168,7 @@ class UserController
             }
 
 
-            $resData = $user->createToken('auth_token')->plainTextToken;
+            $resData = $user->createToken('auth_token')->accessToken;
         }
 
         if(!blank($phone)) {
