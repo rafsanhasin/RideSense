@@ -222,4 +222,23 @@ class UserController
             'data' => $resData
         ], 200);
     }
+
+    public function logout(Request $request): JsonResponse {
+        $user = $request->user();
+
+        // 1. Revoke old access tokens
+        $tokenIds = $user->tokens()->pluck('id');
+        $user->tokens()->update(['revoked' => true]);
+
+        if ($tokenIds->isNotEmpty()) {
+            DB::table('oauth_refresh_tokens')
+                ->whereIn('access_token_id', $tokenIds)
+                ->update(['revoked' => true]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Successfully Logged Out.'
+        ], 200);
+    }
 }

@@ -45,4 +45,9 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    // app/Models/User.php
+    public function emergencyContacts()
+    {
+        return $this->hasMany(EmergencyContact::class);
+    }
 }
