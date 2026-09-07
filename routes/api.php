@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\API\EmergencyContactController;
+use App\Http\Controllers\API\TripController;
+use App\Http\Controllers\API\ThresholdConfigController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,6 +35,22 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/emergency-contacts', [EmergencyContactController::class, 'store']);
     Route::patch('/emergency-contacts/{emergencyContact}', [EmergencyContactController::class, 'update']);
     Route::delete('/emergency-contacts/{emergencyContact}', [EmergencyContactController::class, 'destroy']);
+
+    Route::post('/trips', [TripController::class, 'store']);                       // start
+    Route::post('/trips/{trip}/sensor-batch', [TripController::class, 'storeSensorBatch']); // periodic upload
+    Route::patch('/trips/{trip}/end', [TripController::class, 'end']);
+
+    Route::get('/trips', [TripController::class, 'index']);
+    Route::get('/trips/{trip}', [TripController::class, 'show']);
 });
 
+Route::middleware(['auth:api', 'profile.complete'])->group(function () {
+    // Riders/app — read-only
+    Route::get('/config/thresholds', [ThresholdConfigController::class, 'index']);
+});
+
+Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/thresholds', [ThresholdConfigController::class, 'adminIndex']);
+    Route::patch('/thresholds/{thresholdConfig}', [ThresholdConfigController::class, 'update']);
+});
 
