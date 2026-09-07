@@ -47,6 +47,10 @@ Route::middleware('auth:api')->group(function () {
 Route::middleware(['auth:api', 'profile.complete'])->group(function () {
     // Riders/app — read-only
     Route::get('/config/thresholds', [ThresholdConfigController::class, 'index']);
+
+    Route::post('/trips/{trip}/accident-alerts', [AccidentAlertController::class, 'store']);
+    Route::patch('/accident-alerts/{accidentAlert}', [AccidentAlertController::class, 'update']);
+    Route::get('/accident-alerts/{accidentAlert}', [AccidentAlertController::class, 'show']);
 });
 
 Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
