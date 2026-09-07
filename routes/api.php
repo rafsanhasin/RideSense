@@ -7,6 +7,7 @@ use App\Http\Controllers\API\EmergencyContactController;
 use App\Http\Controllers\API\TripController;
 use App\Http\Controllers\API\ThresholdConfigController;
 use App\Http\Controllers\API\AccidentAlertController;
+use App\Http\Controllers\API\PoiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -52,10 +53,16 @@ Route::middleware(['auth:api', 'profile.complete'])->group(function () {
     Route::post('/trips/{trip}/accident-alerts', [AccidentAlertController::class, 'store']);
     Route::patch('/accident-alerts/{accidentAlert}', [AccidentAlertController::class, 'update']);
     Route::get('/accident-alerts/{accidentAlert}', [AccidentAlertController::class, 'show']);
+
+    Route::get('/pois/nearby', [PoiController::class, 'nearby']);
+    Route::post('/pois', [PoiController::class, 'store']); // rider submission
 });
 
 Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
     Route::get('/thresholds', [ThresholdConfigController::class, 'adminIndex']);
     Route::patch('/thresholds/{thresholdConfig}', [ThresholdConfigController::class, 'update']);
+
+    Route::get('/pois', [PoiController::class, 'adminIndex']);
+    Route::patch('/pois/{poi}/review', [PoiController::class, 'review']);
 });
 
