@@ -6,6 +6,7 @@ use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\API\EmergencyContactController;
 use App\Http\Controllers\API\TripController;
 use App\Http\Controllers\API\ThresholdConfigController;
+use App\Http\Controllers\API\AccidentAlertController;
 
 /*
 |--------------------------------------------------------------------------
