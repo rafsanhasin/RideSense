@@ -9,6 +9,8 @@ use App\Http\Controllers\API\ThresholdConfigController;
 use App\Http\Controllers\API\AccidentAlertController;
 use App\Http\Controllers\API\PoiController;
 use App\Http\Controllers\Api\GroupController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -64,6 +66,13 @@ Route::middleware(['auth:api', 'profile.complete'])->group(function () {
     Route::patch('/groups/{group}/respond', [GroupController::class, 'respond']);
     Route::get('/groups/{group}/members', [GroupController::class, 'members']);
     Route::delete('/groups/{group}/leave', [GroupController::class, 'leave']);
+
+    Route::get('/products', [ProductController::class, 'index']);
+    Route::get('/products/{product}', [ProductController::class, 'show']);
+
+    Route::get('/orders', [OrderController::class, 'index']);
+
+    Route::get('/orders/{order}', [OrderController::class, 'show']);
 });
 
 Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
@@ -72,5 +81,8 @@ Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
 
     Route::get('/pois', [PoiController::class, 'adminIndex']);
     Route::patch('/pois/{poi}/review', [PoiController::class, 'review']);
+
+    Route::post('/orders', [OrderController::class, 'store']);
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
 });
 
