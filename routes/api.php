@@ -8,6 +8,7 @@ use App\Http\Controllers\API\TripController;
 use App\Http\Controllers\API\ThresholdConfigController;
 use App\Http\Controllers\API\AccidentAlertController;
 use App\Http\Controllers\API\PoiController;
+use App\Http\Controllers\Api\GroupController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +57,13 @@ Route::middleware(['auth:api', 'profile.complete'])->group(function () {
 
     Route::get('/pois/nearby', [PoiController::class, 'nearby']);
     Route::post('/pois', [PoiController::class, 'store']); // rider submission
+
+    Route::get('/groups', [GroupController::class, 'index']);
+    Route::post('/groups', [GroupController::class, 'store']);
+    Route::post('/groups/{group}/invite', [GroupController::class, 'invite']);
+    Route::patch('/groups/{group}/respond', [GroupController::class, 'respond']);
+    Route::get('/groups/{group}/members', [GroupController::class, 'members']);
+    Route::delete('/groups/{group}/leave', [GroupController::class, 'leave']);
 });
 
 Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
