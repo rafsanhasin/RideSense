@@ -82,6 +82,11 @@ Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
     Route::get('/pois', [PoiController::class, 'adminIndex']);
     Route::patch('/pois/{poi}/review', [PoiController::class, 'review']);
 
+    Route::get('/products', [ProductController::class, 'adminIndex']);
+    Route::post('/products', [ProductController::class, 'store']);
+    Route::patch('/products/{product}', [ProductController::class, 'update']);
+    Route::delete('/products/{product}', [ProductController::class, 'destroy']);
+
     Route::post('/orders', [OrderController::class, 'store']);
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
 });
