@@ -70,8 +70,8 @@ Route::middleware(['auth:api', 'profile.complete'])->group(function () {
     Route::get('/products', [ProductController::class, 'index']);
     Route::get('/products/{product}', [ProductController::class, 'show']);
 
+    Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders', [OrderController::class, 'index']);
-
     Route::get('/orders/{order}', [OrderController::class, 'show']);
 });
 
@@ -87,7 +87,7 @@ Route::middleware(['auth:api', 'admin'])->prefix('admin')->group(function () {
     Route::patch('/products/{product}', [ProductController::class, 'update']);
     Route::delete('/products/{product}', [ProductController::class, 'destroy']);
 
-    Route::post('/orders', [OrderController::class, 'store']);
+
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
 });
 
