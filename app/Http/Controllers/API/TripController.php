@@ -81,11 +81,11 @@ class TripController
             }
 
             if ($accel = $request->input('acceleration_readings', [])) {
-                $rows = array_map(function ($a) {
+                $rows = array_map(function ($a) use ($trip) {
                     $magnitude = sqrt(($a['accel_x'] ** 2) + ($a['accel_y'] ** 2) + ($a['accel_z'] ** 2));
 
                     return [
-                        'trip_id'    => null, // set below via array_map closure use
+                        'trip_id'    => $trip->id, // set below via array_map closure use
                         'elapsed_ms' => $a['elapsed_ms'],
                         'accel_x'    => $a['accel_x'],
                         'accel_y'    => $a['accel_y'],
@@ -93,8 +93,6 @@ class TripController
                         'magnitude'  => $magnitude,
                     ];
                 }, $accel);
-
-                $rows = array_map(fn ($r) => $r + ['trip_id' => $trip->id], $rows);
 
                 foreach (array_chunk($rows, 500) as $chunk) {
                     DB::table('acceleration_readings')->insert($chunk);
