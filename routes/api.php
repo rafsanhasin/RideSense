@@ -8,9 +8,9 @@ use App\Http\Controllers\API\TripController;
 use App\Http\Controllers\API\ThresholdConfigController;
 use App\Http\Controllers\API\AccidentAlertController;
 use App\Http\Controllers\API\PoiController;
-use App\Http\Controllers\Api\GroupController;
-use App\Http\Controllers\Api\OrderController;
-use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\API\GroupController;
+use App\Http\Controllers\API\OrderController;
+use App\Http\Controllers\API\ProductController;
 
 /*
 |--------------------------------------------------------------------------
