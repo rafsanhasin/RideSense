@@ -45,7 +45,6 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader \
     && php artisan config:clear \
     && php artisan cache:clear \
-    && php artisan filament:assets \
     && php artisan storage:link
 
 # Permissions
