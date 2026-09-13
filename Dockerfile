@@ -47,6 +47,7 @@ RUN composer install --no-dev --optimize-autoloader \
     && php artisan cache:clear \
     && php artisan storage:link
 
+RUN composer dump-autoload --optimize
 # Permissions
 RUN chmod -R 775 storage bootstrap/cache
 # OAuth key permissions
