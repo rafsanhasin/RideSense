@@ -2,7 +2,6 @@
 /public/hot
 /public/storage
 /public/.htaccess.prod
-/storage/*.key
 /vendor
 .env
 .env.prod
