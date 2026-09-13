@@ -46,6 +46,8 @@ RUN composer install --no-dev --optimize-autoloader && php artisan config:clear 
 
 # Permissions
 RUN chmod -R 775 storage bootstrap/cache
+# OAuth key permissions
+RUN chmod 660 storage/oauth-private.key storage/oauth-public.key
 
 # Laravel HTTP server
 EXPOSE 8080
