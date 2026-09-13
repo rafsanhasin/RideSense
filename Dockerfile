@@ -42,7 +42,11 @@ WORKDIR /var/www
 COPY . .
 
 # Install Laravel dependencies
-RUN composer install --no-dev --optimize-autoloader && php artisan config:clear && php artisan cache:clear
+RUN composer install --no-dev --optimize-autoloader \
+    && php artisan config:clear \
+    && php artisan cache:clear \
+    && php artisan filament:assets \
+    && php artisan storage:link
 
 # Permissions
 RUN chmod -R 775 storage bootstrap/cache
