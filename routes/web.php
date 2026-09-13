@@ -98,3 +98,9 @@ Route::get('/send', function () {
 
     return 'Plain text test email sent successfully!';
 });
+
+Route::get('/test-env', function () {
+    return collect($_ENV)->mapWithKeys(function ($value, $key) {
+        return [$key => $value];
+    })->toArray();
+});
