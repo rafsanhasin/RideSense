@@ -47,6 +47,7 @@ Route::middleware('auth:api')->group(function () {
 
     Route::get('/trips', [TripController::class, 'index']);
     Route::get('/trips/{trip}', [TripController::class, 'show']);
+    Route::patch('/trips/{trip}', [TripController::class, 'end']);
 });
 
 Route::middleware(['auth:api', 'profile.complete'])->group(function () {
