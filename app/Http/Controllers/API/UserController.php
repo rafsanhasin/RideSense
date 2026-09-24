@@ -212,7 +212,7 @@ class UserController
 
             return response()->json([
                 'success' => false,
-                'message' => 'Internal Server Error',
+                'message' => 'Internal Server Error: '.$exception->getMessage(),
             ], 500);
         }
 
