@@ -33,14 +33,6 @@ class UserController
         Log::info("OTP sent for: ".$email." ,OTP: ".$randomInteger);
 
         try {
-            $resend = \Resend::client(env('MAIL_RESEND_API_KEY'));
-
-            $resend->emails->send([
-                'from' => 'ridesense@resend.dev',
-                'to' => $email,
-                'subject' => 'RideSense OTP for Signup',
-                'html' => 'Your RideSens signup OTP is : '. $randomInteger
-            ]);
             $apiKey = env('MAILGUN_API_KEY');
             $response = \Illuminate\Support\Facades\Http::withBasicAuth('api', $apiKey)
                 ->asForm()
