@@ -41,6 +41,15 @@ class UserController
                 'subject' => 'RideSense OTP for Signup',
                 'html' => 'Your RideSens signup OTP is : '. $randomInteger
             ]);
+            $apiKey = env('MAILGUN_API_KEY');
+            $response = \Illuminate\Support\Facades\Http::withBasicAuth('api', $apiKey)
+                ->asForm()
+                ->post("https://api.mailgun.net/v3/sandboxf126ef6518f84635ad24d7ab4437d576.mailgun.org/messages", [
+                    'from' => "Mailgun Sandbox <postmaster@sandboxf126ef6518f84635ad24d7ab4437d576.mailgun.org>",
+                    'to' => 'Rafsan <rafsanhasin@yahoo.com>',
+                    'subject' => 'Hello Rafsan',
+                    'text' => 'Your RideSens signup OTP is : '. $randomInteger,
+                ]);
         } catch (\Exception $exception) {
             Log::info("FAILED to send OTP for: ".$email." ,OTP: ".$randomInteger);
             Log::info("Email send EXCEPTION :: ". $exception->getMessage());

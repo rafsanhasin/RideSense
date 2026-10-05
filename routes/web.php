@@ -90,14 +90,24 @@ Route::get('/login', function () {
 
 Route::get('/send', function () {
 
-    $resend = Resend::client(env('MAIL_RESEND_API_KEY'));
+    $apiKey = env('MAILGUN_API_KEY');
+    $domain = env('MAILGUN_DOMAIN');
 
-    $resend->emails->send([
-        'from' => 'signup@resend.dev',
-        'to' => 'rafsanhasin@gmail.com',
-        'subject' => 'This is Rafsan from localhost',
-        'html' => '<p>Congrats on sending your <strong>local email</strong>!</p>'
-    ]);
+    try {
+        $response = \Illuminate\Support\Facades\Http::withBasicAuth('api', $apiKey)
+            ->asForm()
+            ->post("https://api.mailgun.net/v3/sandboxf126ef6518f84635ad24d7ab4437d576.mailgun.org/messages", [
+                'from' => "Mailgun Sandbox <postmaster@sandboxf126ef6518f84635ad24d7ab4437d576.mailgun.org>",
+                'to' => 'Rafsan <rafsanhasin@yahoo.com>',
+                'subject' => 'Hello Rafsan',
+                'text' => 'Congratulations Rafsan, you just sent an email with Mailgun! You are truly awesome!',
+            ]);
+        dd($response->body());
+    } catch (Exception $e) {
+        dd($e->getMessage());
+    }
+
+
 
     return 'Plain text test email sent successfully!';
 });
