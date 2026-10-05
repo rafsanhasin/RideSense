@@ -13,7 +13,8 @@
         "laravel/framework": "^11.0",
         "laravel/passport": "^13.7",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.6"
+        "laravel/tinker": "^2.6",
+        "resend/resend-laravel": "^1.6"
     },
     "require-dev": {
         "spatie/laravel-ignition": "^2.0",

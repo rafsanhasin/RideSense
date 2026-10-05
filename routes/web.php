@@ -90,11 +90,14 @@ Route::get('/login', function () {
 
 Route::get('/send', function () {
 
-    Mail::raw('This is a plain text test email from Laravel.', function ($message) {
-        $message->to('rafsanhasin@gmail.com')
-            ->from('info@test-z0vklo63wmxl7qrx.mlsender.net')
-            ->subject('Raw Test Email');
-    });
+    $resend = Resend::client(env('MAIL_RESEND_API_KEY'));
+
+    $resend->emails->send([
+        'from' => 'signup@resend.dev',
+        'to' => 'rafsanhasin@gmail.com',
+        'subject' => 'This is Rafsan from localhost',
+        'html' => '<p>Congrats on sending your <strong>local email</strong>!</p>'
+    ]);
 
     return 'Plain text test email sent successfully!';
 });

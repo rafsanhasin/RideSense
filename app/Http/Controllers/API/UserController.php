@@ -33,11 +33,14 @@ class UserController
         Log::info("OTP sent for: ".$email." ,OTP: ".$randomInteger);
 
         try {
-            Mail::raw('OTP is : '. $randomInteger, function ($message)  use ($email) {
-                $message->to($email)
-                    ->from('info@test-z0vklo63wmxl7qrx.mlsender.net')
-                    ->subject('RideSense OTP for Signup');
-            });
+            $resend = \Resend::client(env('MAIL_RESEND_API_KEY'));
+
+            $resend->emails->send([
+                'from' => 'ridesense@resend.dev',
+                'to' => $email,
+                'subject' => 'RideSense OTP for Signup',
+                'html' => 'Your RideSens signup OTP is : '. $randomInteger
+            ]);
         } catch (\Exception $exception) {
             Log::info("FAILED to send OTP for: ".$email." ,OTP: ".$randomInteger);
             Log::info("Email send EXCEPTION :: ". $exception->getMessage());
