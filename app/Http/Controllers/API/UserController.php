@@ -33,7 +33,7 @@ class UserController
         Log::info("OTP sent for: ".$email." ,OTP: ".$randomInteger);
 
         try {
-            $resend = \Resend::client('re_XaN3gW86_3YfmWuG3K2TB1CAaGkM1iyoQ');
+            $resend = \Resend::client(env('MAIL_RESEND_API_KEY'));
 
             $resend->emails->send([
                 'from' => 'ridesense@resend.dev',
