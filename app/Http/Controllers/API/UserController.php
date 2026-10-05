@@ -44,7 +44,7 @@ class UserController
 
             return response()->json([
                 'success' => false,
-                'message'    => "Failed to send OTP to email"
+                'message'    => $exception->getMessage()
             ], 500);
         }
 
