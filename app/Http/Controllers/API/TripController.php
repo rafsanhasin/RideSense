@@ -151,7 +151,16 @@ class TripController
             'ended_at'       => now(),
         ]);
 
-        $request->user()->increment('total_trips');
+        $user = $request->user();
+        $newTotal = $user->total_trips + 1;
+        $newAvg = $user->avg_score === null
+            ? $score
+            : (($user->avg_score * $user->total_trips) + $score) / $newTotal;
+
+        $user->update([
+            'total_trips' => $newTotal,
+            'avg_score'   => round($newAvg, 1),
+        ]);
 
         return response()->json([
             'trip'       => $trip->fresh(),
